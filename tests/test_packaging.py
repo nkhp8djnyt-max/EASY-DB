@@ -55,6 +55,14 @@ def test_the_launcher_starts_the_real_entry_point() -> None:
     assert "from easydbms.app import main" in text
 
 
+def test_the_windows_tasks_require_python_312() -> None:
+    setup = (ROOT / "scripts" / "setup_windows_installer_build.ps1").read_text(encoding="utf-8")
+    wrapper = (ROOT / "scripts" / "build_windows_installer.py").read_text(encoding="utf-8")
+    assert "-3.12" in setup
+    assert "Python.Python.3.12" in setup
+    assert "resolve_python312" in wrapper
+
+
 def test_the_installer_localizations_are_english_and_ukrainian_only() -> None:
     en = (ROOT / "packaging" / "easydbms-en-US.wxl").read_text(encoding="utf-8")
     uk = (ROOT / "packaging" / "easydbms-uk-UA.wxl").read_text(encoding="utf-8")

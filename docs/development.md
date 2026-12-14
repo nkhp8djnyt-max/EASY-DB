@@ -477,6 +477,10 @@ python scripts/build_app.py --check     # dist/EasyDBMS/ and a --version smoke t
 python scripts/build_msi.py             # Windows only: creates en-US and uk-UA MSIs
 ```
 
+The Windows VS Code task uses Python 3.12 and installs Microsoft Visual C++ Redistributable 2015+
+before building. It does not use arbitrary newer/local Python versions because unsupported interpreter
+versions can leave the bundled `python*.dll` unusable.
+
 ### Testing TLS and SSH
 
 `tests/support/` holds an in-process SSH server, ssh-agent and a throw-away PKI, so the SSH tunnel and TLS-file tests
