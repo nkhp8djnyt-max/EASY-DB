@@ -43,6 +43,8 @@ def test_the_pyinstaller_spec_and_scripts_are_valid_python() -> None:
         "packaging/easydbms.spec",
         "packaging/launcher.py",
         "scripts/build_app.py",
+        "scripts/build_msi.py",
+        "scripts/build_windows_installer.py",
         "scripts/make_icon.py",
     ):
         compile((ROOT / name).read_text(encoding="utf-8"), name, "exec")
@@ -51,6 +53,14 @@ def test_the_pyinstaller_spec_and_scripts_are_valid_python() -> None:
 def test_the_launcher_starts_the_real_entry_point() -> None:
     text = (ROOT / "packaging" / "launcher.py").read_text(encoding="utf-8")
     assert "from easydbms.app import main" in text
+
+
+def test_the_installer_localizations_are_english_and_ukrainian_only() -> None:
+    en = (ROOT / "packaging" / "easydbms-en-US.wxl").read_text(encoding="utf-8")
+    uk = (ROOT / "packaging" / "easydbms-uk-UA.wxl").read_text(encoding="utf-8")
+    assert 'Culture="en-US"' in en
+    assert 'Culture="uk-UA"' in uk
+    assert not set("ыэъЫЭЪёЁ") & set(uk)
 
 
 def test_the_workflows_are_valid_yaml_with_the_expected_jobs() -> None:

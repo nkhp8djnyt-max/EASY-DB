@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "EasyDBMS: Setup Windows MSI build",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/setup_windows_installer_build.ps1"
+      ],
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "EasyDBMS: Build Windows MSI",
+      "dependsOn": "EasyDBMS: Setup Windows MSI build",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "${workspaceFolder}/scripts/build_windows_installer.py"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "QT_QPA_PLATFORM": "windows"
+        }
+      }
+    }
+  ]
+}

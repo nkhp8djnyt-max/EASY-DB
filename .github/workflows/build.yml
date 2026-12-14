@@ -21,6 +21,13 @@ jobs:
       - run: python scripts/build_app.py --check
         env:
           QT_QPA_PLATFORM: offscreen
+      - name: Install WiX Toolset
+        if: runner.os == 'Windows'
+        run: choco install wixtoolset --no-progress -y
+      - name: Build MSI
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: python scripts/build_msi.py
       - name: Pack
         shell: bash
         run: |
@@ -32,3 +39,4 @@ jobs:
           path: |
             EasyDBMS-*.zip
             EasyDBMS-*.tar.gz
+            dist/EasyDBMS-*.msi

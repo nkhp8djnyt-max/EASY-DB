@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product
+    Id="*"
+    Name="!(loc.ProductName)"
+    Language="!(loc.ProductLanguage)"
+    Version="0.7.0"
+    Manufacturer="EASY-DB"
+    UpgradeCode="{B0A7653A-7B8C-4C7E-8E3A-9A73D9C4F201}">
+
+    <Package
+      InstallerVersion="500"
+      Compressed="yes"
+      InstallScope="perMachine"
+      Platform="x64" />
+
+    <MajorUpgrade
+      DowngradeErrorMessage="A newer version of EasyDBMS is already installed."
+      Schedule="afterInstallInitialize" />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="Complete" Title="EasyDBMS" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="ApplicationShortcut" />
+    </Feature>
+
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <UIRef Id="WixUI_InstallDir" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="EasyDBMS" />
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="AppStartMenuFolder" Name="EasyDBMS" />
+      </Directory>
+    </Directory>
+
+    <DirectoryRef Id="AppStartMenuFolder">
+      <Component Id="ApplicationShortcut" Guid="{E56FE80F-7E15-4A74-B7D8-15AD9A6A94A1}">
+        <Shortcut
+          Id="EasyDBMSStartMenuShortcut"
+          Name="EasyDBMS"
+          Description="Desktop database client"
+          Target="[INSTALLFOLDER]EasyDBMS.exe"
+          WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="CleanStartMenuFolder" On="uninstall" />
+        <RegistryValue
+          Root="HKLM"
+          Key="Software\EASY-DB\EasyDBMS"
+          Name="installed"
+          Type="integer"
+          Value="1"
+          KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Product>
+</Wix>

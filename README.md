@@ -62,6 +62,9 @@ sudo apt install libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3 libxcb-
 Optional extras: `pip install -e ".[cloud]"` adds the AWS, Azure and Google sign-in libraries
 (`[aws]`, `[azure]`, `[gcp]` pick one). To build a standalone application folder, run
 `pip install -e ".[gui,build]"` and then `python scripts/build_app.py`.
+On Windows, open VS Code and run **Tasks: Run Build Task** (`Ctrl+Shift+B`). The build task installs
+the Python build dependencies and WiX Toolset, then creates both
+`dist/EasyDBMS-0.7.0-en-US.msi` and `dist/EasyDBMS-0.7.0-uk-UA.msi`.
 
 **Your first five minutes**
 

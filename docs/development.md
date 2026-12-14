@@ -49,6 +49,8 @@ import simd; print(simd.status())"` shows what is active.
   changes; the explicit dark and light themes stay.
 - **Packaging.** `python scripts/build_app.py [--check]` runs PyInstaller with `packaging/easydbms.spec` (windowed
   one-folder app, `EasyDBMS.app` on macOS, the C accelerator and the cloud SDKs bundled when present);
+  on Windows, `scripts/build_msi.py` wraps the PyInstaller output with WiX into separate English and Ukrainian
+  MSIs (`dist/EasyDBMS-0.7.0-en-US.msi` and `dist/EasyDBMS-0.7.0-uk-UA.msi`);
   `easydbms --version` works without a display. `.github/workflows/ci.yml` runs lint, mypy and the whole suite against
   PostgreSQL and MariaDB service containers; `.github/workflows/build.yml` builds Linux / Windows / macOS artifacts.
 
@@ -472,6 +474,7 @@ libdbus-1-3` installed.
 uv pip install -e ".[dev,build]"        # + ".[cloud]" to bundle the AWS / Azure / Google SDKs
 python scripts/make_icon.py             # packaging/icon.png and icon.ico from the painted icon (already committed)
 python scripts/build_app.py --check     # dist/EasyDBMS/ and a --version smoke test
+python scripts/build_msi.py             # Windows only: creates en-US and uk-UA MSIs
 ```
 
 ### Testing TLS and SSH
